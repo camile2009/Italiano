@@ -1,0 +1,55 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aula de italiano</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fbf7ef;color:#3b342c;font:13px/1.55 Inter,system-ui,sans-serif;display:grid;grid-template-columns:170px minmax(0,1fr);min-height:100vh}
+aside{background:#f3ede1;padding:20px 12px;display:flex;flex-direction:column;gap:2px}aside a{padding:7px 10px;border-radius:8px;color:inherit;text-decoration:none}aside a:first-of-type,aside a:hover{background:#fff}.logo,h1,.big{font-family:Georgia,serif}.logo{font-size:20px;margin-bottom:14px}em{color:#b8694f}h1{font-weight:500;font-size:28px;margin:0}
+main{padding:20px;min-width:0}.topo,.pe{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px}.pill{background:#e4ecdd;padding:5px 14px;border-radius:20px}.card{background:#fffcf6;border:1px solid #e0d6c5;border-radius:10px;padding:14px;min-width:0}
+.cinco{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}.big{font-size:26px}.duas,.tres{display:grid;gap:12px;margin-bottom:12px;grid-template-columns:1.8fr 1fr}.tres{grid-template-columns:1.2fr 1fr 1fr}.rot{font-size:10px;letter-spacing:.08em;color:#8a8072;margin:4px 0 8px}
+.t{display:flex;gap:8px;padding:7px 0;border-bottom:1px solid #0001;align-items:center}.t span{flex:1}button{font:inherit;color:inherit;cursor:pointer;border:1px solid #e0d6c5;background:#fff;border-radius:8px;padding:7px 12px}.op{display:block;width:100%;text-align:left;margin:6px 0}.ok{background:#e4ecdd}.nao{background:#f8e3da}.verde{background:#7d927c;color:#fff}
+textarea{width:100%;min-height:70px;font:inherit;border:1px solid #d6cab5;border-radius:8px;padding:8px}.chip{display:inline-block;border:1px solid #e0d6c5;border-radius:20px;padding:3px 10px;margin:3px}.barra{height:7px;border-radius:7px;background:#c97b5f}.pe{background:#f3ede1}
+@media(max-width:900px){.duas,.tres{grid-template-columns:minmax(0,1fr)}.cinco{grid-template-columns:1fr 1fr}}@media(max-width:700px){body{display:block}aside{flex-direction:row;flex-wrap:wrap}.logo{width:100%}}
+</style></head><body><aside><div class="logo">curso <em>14 dias</em></div><a href="#topo">● visão geral</a><a href="#plano">plano</a><a href="#aula">aula do dia</a><a href="#quiz">quiz</a><a href="#glos">glossário</a><div class="card" id="resumo" style="margin-top:auto"></div><a href="https://camile2009.github.io/portfolio/">feito por Sara Camile</a></aside>
+<main><div class="topo" id="topo"><h1>Aula de <em>italiano</em></h1><span class="pill">1h por dia</span></div><div class="cinco" id="nums"></div>
+<div class="duas"><div class="card" id="plano"></div><div class="card" id="quiz"></div></div>
+<div class="tres"><div class="card" id="aula"></div><div class="card" id="prog"></div><div class="card" id="glos"></div></div>
+<div class="card pe"><span id="dica"></span><button class="verde" id="seguir"></button></div></main>
+<script>
+const C=[
+["Cumprimentos","Ciao=Oi / tchau;Buongiorno=Bom dia;Buonasera=Boa noite (ao chegar);Arrivederci=Até logo;Grazie=Obrigada;Per favore=Por favor","Escreva um diálogo curto cumprimentando alguém e se despedindo."],
+["Apresentações","Mi chiamo=Eu me chamo;Come ti chiami?=Como você se chama?;Sono brasiliana=Sou brasileira;Piacere=Prazer;Abito a=Moro em;Come stai?=Como vai?","Apresente-se: nome, nacionalidade e cidade."],
+["Números","uno=um;due=dois;tre=três;cinque=cinco;dieci=dez;venti=vinte","Escreva um número de telefone por extenso, usando os números da aula."],
+["No café","Vorrei un caffè=Eu queria um café;il cornetto=o croissant;l'acqua=a água;Il conto=A conta;Quanto costa?=Quanto custa?;il latte=o leite","Faça um pedido num bar e peça a conta."],
+["Família","la madre=a mãe;il padre=o pai;la sorella=a irmã;il fratello=o irmão;la nonna=a avó;i genitori=os pais","Descreva sua família em três frases."],
+["Rotina","mi sveglio=eu acordo;faccio colazione=tomo café da manhã;lavoro=eu trabalho;studio=eu estudo;pranzo=eu almoço;vado a dormire=vou dormir","Conte sua rotina em cinco frases."],
+["Horas e dias","Che ore sono?=Que horas são?;oggi=hoje;domani=amanhã;ieri=ontem;lunedì=segunda-feira;la settimana=a semana","Escreva o que fará hoje e amanhã."],
+["Direções","Dov'è?=Onde fica?;a destra=à direita;a sinistra=à esquerda;dritto=em frente;vicino=perto;lontano=longe","Explique como chegar a um lugar."],
+["Restaurante","il menù=o cardápio;Ho fame=Estou com fome;Ho sete=Estou com sede;il pane=o pão;Buonissimo=Delicioso;Sono allergica a=Sou alérgica a","Simule uma conversa com o garçom."],
+["Compras","la maglietta=a camiseta;le scarpe=os sapatos;troppo caro=caro demais;la taglia=o tamanho;Posso provare?=Posso experimentar?;i soldi=o dinheiro","Compre uma roupa: pergunte tamanho e preço."],
+["Viagem","il treno=o trem;la stazione=a estação;il biglietto=a passagem;l'aeroporto=o aeroporto;l'albergo=o hotel;la prenotazione=a reserva","Faça o check-in em um hotel."],
+["Gostos","mi piace=eu gosto de (singular);mi piacciono=eu gosto de (plural);leggere=ler;la musica=a música;preferisco=eu prefiro;adoro=eu adoro","Fale de três coisas de que você gosta."],
+["Passado","ho mangiato=eu comi;ho visto=eu vi;sono andata=eu fui;ho fatto=eu fiz;ho letto=eu li;sono tornata=eu voltei","Conte como foi seu fim de semana."],
+["Revisão e planos","vorrei=eu gostaria;andrò=eu irei;posso=eu posso;devo=eu devo;Non capisco=Não entendo;Può ripetere?=Pode repetir?","Escreva um texto sobre você e seus planos."]];
+const $=i=>document.getElementById(i),pares=d=>C[d][1].split(";").map(p=>p.split("="));
+let S={dia:0,d:{}};try{S=JSON.parse(localStorage.getItem("sara-italiano14"))||S}catch(e){}
+const D=i=>S.d[i]||(S.d[i]={c:[],ex:"",q:0,ac:0,r:null});let q=0;
+const salvar=()=>{try{localStorage.setItem("sara-italiano14",JSON.stringify(S))}catch(e){}};
+const passos=["Vocabulário (15 min)","Ouvir e repetir (15 min)","Exercício prático (20 min)","Quiz (10 min)"],MIN=[15,15,20,10],feito=i=>S.d[i]&&S.d[i].c.filter(Boolean).length==4;
+function ver(){salvar();const n=S.dia,d=D(n),all=C.map((_,i)=>S.d[i]).filter(Boolean),feitos=C.filter((_,i)=>feito(i)).length,resp=all.reduce((s,x)=>s+x.q,0),ac=all.reduce((s,x)=>s+x.ac,0),min=all.reduce((s,x)=>s+MIN.reduce((t,m,j)=>t+(x.c[j]?m:0),0),0),termos=C.map((_,i)=>i).filter(i=>i<=n||S.d[i]).flatMap(pares);
+$("nums").innerHTML=[[Math.round(feitos/14*100)+"%","do curso"],[ac+"/"+resp,"acertos no quiz"],[termos.length,"no glossário"],[14-feitos,"dias restantes"],[Math.floor(min/60)+"h"+String(min%60).padStart(2,"0"),"estudadas"]].map(([v,t])=>`<div class="card"><div class="big">${v}</div>${t}</div>`).join("");
+const ini=Math.min(n,11);
+$("plano").innerHTML='<div class="rot">PLANO DE 3 DIAS</div>'+[0,1,2].map(k=>{const i=ini+k;return`<div class="t"><b>dia ${i+1}</b><span>${C[i][0]}</span><button data-dia="${i}">${feito(i)?"✓ feito":i==n?"em curso":"abrir"}</button></div>`}).join("")+`<div class="rot" style="margin-top:16px">EXERCÍCIO DO DIA ${n+1}</div><p>${C[n][2]}</p><textarea id="ex" aria-label="Sua resposta" placeholder="Scrivi qui…"></textarea>`;
+$("ex").value=d.ex;$("ex").oninput=e=>{d.ex=e.target.value;salvar()};
+const P=pares(n);let h=`<div class="rot">QUIZ · ${Math.min(q+1,6)} DE 6 · placar ${d.ac}/${d.q}</div>`;
+if(q>5)h+=`<h3>Você acertou ${d.ac} de 6!</h3><button data-novo>Refazer quiz</button>`;else{const ops=[P[q][1],P[(q+2)%6][1],P[(q+4)%6][1]].sort();
+h+=`<h3>O que significa “${P[q][0]}”?</h3>`+ops.map(o=>`<button class="op ${d.r&&o==P[q][1]?"ok":d.r==o?"nao":""}" data-r="${o}">${o}</button>`).join("")+(d.r?'<button data-prox>próxima</button>':"")}
+$("quiz").innerHTML=h;
+$("aula").innerHTML=`<div class="rot">AULA DE HOJE · ${C[n][0].toUpperCase()}</div>`+passos.map((p,j)=>`<label class="t"><input type="checkbox" data-c="${j}" ${d.c[j]?"checked":""}><span>${p}</span></label>`).join("")+P.map(([a,b])=>`<div class="t"><button data-fala="${a}" aria-label="Ouvir">🔊</button><span><b>${a}</b><br>${b}</span></div>`).join("");
+$("prog").innerHTML='<div class="rot">MEU PROGRESSO</div>'+C.map((c,i)=>`<div>dia ${i+1}<div class="barra" style="width:${(S.d[i]?S.d[i].c.filter(Boolean).length:0)*25}%;min-width:3px"></div></div>`).join("");
+$("glos").innerHTML='<div class="rot">GLOSSÁRIO (passe o mouse ou toque)</div>'+termos.map(([a,b])=>`<button class="chip" title="${b}" data-g="${a} = ${b}">${a}</button>`).join("")+'<p id="sig"></p>';
+$("resumo").innerHTML=`<div class="big">dia ${n+1} de 14</div>1h por dia`;
+$("dica").textContent="✦ Repita cada frase em voz alta três vezes.";$("seguir").textContent=n<13?"continuar para o dia "+(n+2):"voltar ao dia 1"}
+const abrir=i=>{S.dia=i;q=0;D(i).r=null;D(i).q=D(i).ac=0;ver()};
+document.querySelector("main").onclick=e=>{const t=e.target,x=t.dataset,d=D(S.dia);
+if(x.dia)abrir(+x.dia);else if(x.r&&!d.r){d.r=x.r;d.q++;if(x.r==pares(S.dia)[q][1])d.ac++;ver()}else if("prox" in x){q++;d.r=null;if(q>5)d.c[3]=true;ver()}else if("novo" in x)abrir(S.dia);
+else if(x.c){d.c[x.c]=t.checked;ver()}else if(x.g)$("sig").textContent=x.g;else if(x.fala){const u=new SpeechSynthesisUtterance(x.fala);u.lang="it-IT";speechSynthesis.cancel();speechSynthesis.speak(u)}else if(t.id=="seguir")abrir((S.dia+1)%14)};
+abrir(S.dia);
+</script></body></html>
